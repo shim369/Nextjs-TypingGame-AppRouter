@@ -21,6 +21,7 @@ and you type its English name. Each correct answer adds 10 points and brings up 
 |---|---|
 | Framework | Next.js 13 (App Router) / React 18 |
 | Language | TypeScript |
+| Animation | GSAP (ScrollTrigger) + CSS |
 | Data | PokéAPI (`/api/v2/pokemon/{id}`) |
 | Hosting | Vercel |
 

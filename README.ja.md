@@ -21,6 +21,7 @@ Next.js の App Router で作った、60秒のタイピングゲームです。[
 |---|---|
 | フレームワーク | Next.js 13(App Router)/ React 18 |
 | 言語 | TypeScript |
+| アニメーション | GSAP(ScrollTrigger)+ CSS |
 | データ | PokéAPI(`/api/v2/pokemon/{id}`) |
 | ホスティング | Vercel |
 
