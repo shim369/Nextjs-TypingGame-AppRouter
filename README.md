@@ -15,6 +15,8 @@ and you type its English name. Each correct answer adds 10 points and brings up 
 2. Type the name shown under the Pokémon. When it matches, you get 10 points and the next one appears.
 3. Score as much as you can in 60 seconds. **Reset Game** starts over.
 
+The **JA / EN** button at the top switches the display language, even mid-game. Your choice is remembered in the browser.
+
 ## Tech stack
 
 | | |
