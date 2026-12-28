@@ -70,8 +70,12 @@
 	background-size: 14px 14px;
 }
 
-.art {
+.artScroll {
 	position: relative;
+	display: flex;
+}
+
+.art {
 	width: min(42vw, 520px);
 	height: auto;
 	filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 16px 20px rgba(0, 0, 0, .25));

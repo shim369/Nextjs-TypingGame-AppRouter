@@ -24,7 +24,8 @@ export default function Hero() {
 				scale: 1.35, ease: 'none',
 				scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
 			});
-			gsap.to('[data-art]', {
+			// scroll moves the wrapper, which exists before the image loads; the image itself only pops in
+			gsap.to('[data-art-scroll]', {
 				yPercent: -25, rotate: -6, ease: 'none',
 				scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
 			});
@@ -54,10 +55,12 @@ export default function Hero() {
 			</h1>
 			<div className={styles.visual}>
 				<div className={styles.circle} data-circle />
-				{cover && (
-					// eslint-disable-next-line @next/next/no-img-element
-					<img className={styles.art} data-art src={cover.image} alt={cover.word} width={475} height={475} />
-				)}
+				<div className={styles.artScroll} data-art-scroll>
+					{cover && (
+						// eslint-disable-next-line @next/next/no-img-element
+						<img className={styles.art} data-art src={cover.image} alt={cover.word} width={475} height={475} />
+					)}
+				</div>
 			</div>
 			<div className={styles.lead} data-lead>
 				<p>モンスターの名前を、60秒でいくつ打てる？</p>
