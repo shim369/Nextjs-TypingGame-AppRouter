@@ -41,7 +41,7 @@ export default function Game() {
 		try {
 			await fetchWord();
 			setIsGameActive(true);
-		} catch (error) {
+		} catch {
 			setIsGameActive(false);
 		}
 	};
@@ -64,24 +64,27 @@ export default function Game() {
 	}, [isGameActive]);
 
 	useEffect(() => {
-		if (isGameActive && timeLeft > 0) {
-			const timerId = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
-			return () => clearTimeout(timerId);
-		} else if (timeLeft === 0) {
-			setIsGameActive(false);
-			setMessage("Time up!");
-		}
+		if (!isGameActive) return;
+		const timerId = setTimeout(() => {
+			setTimeLeft(timeLeft - 1);
+			if (timeLeft <= 1) {
+				setIsGameActive(false);
+				setMessage("Time up!");
+			}
+		}, 1000);
+		return () => clearTimeout(timerId);
 	}, [timeLeft, isGameActive]);
 
-	useEffect(() => {
-		if (isGameActive && pokemon.word && pokemon.word === typedWord) {
-			setScore((s) => s + 10);
-			setCaught((c) => [...c, pokemon]);
-			setTypedWord("");
-			fetchWord().catch(() => undefined);
+	const handleType = (value: string) => {
+		if (!isGameActive || !pokemon.word || value !== pokemon.word) {
+			setTypedWord(value);
+			return;
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [typedWord, pokemon.word]);
+		setScore((s) => s + 10);
+		setCaught((c) => [...c, pokemon]);
+		setTypedWord("");
+		fetchWord().catch(() => undefined);
+	};
 
 	// pop in each new monster and its name
 	useEffect(() => {
@@ -123,7 +126,7 @@ export default function Game() {
 						autoCapitalize="off"
 						spellCheck={false}
 						aria-label="モンスターの名前を入力"
-						onChange={(e) => setTypedWord(e.target.value)}
+						onChange={(e) => handleType(e.target.value)}
 					/>
 				)}
 
