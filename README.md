@@ -19,8 +19,8 @@ and you type its English name. Each correct answer adds 10 points and brings up 
 
 | | |
 |---|---|
-| Framework | Next.js 13 (App Router) / React 18 |
-| Language | TypeScript |
+| Framework | Next.js 16 (App Router) / React 19 |
+| Language | TypeScript 6 |
 | Animation | GSAP (ScrollTrigger) + CSS |
 | Data | PokéAPI (`/api/v2/pokemon/{id}`) |
 | Hosting | Vercel |
@@ -28,6 +28,6 @@ and you type its English name. Each correct answer adds 10 points and brings up 
 ## Getting started
 
 ```bash
-npm install
+npm install   # Node.js 20.19+, 22.13+ or 24+
 npm run dev   # http://localhost:3000
 ```
