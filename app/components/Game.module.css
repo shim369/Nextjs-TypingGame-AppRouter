@@ -19,11 +19,18 @@
 .masthead {
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 	border-bottom: 2px solid var(--ink);
 	padding-bottom: 10px;
 	font-weight: 900;
 	letter-spacing: .25em;
 	font-size: 14px;
+}
+
+.mastheadRight {
+	display: flex;
+	align-items: center;
+	gap: 16px;
 }
 
 .message {

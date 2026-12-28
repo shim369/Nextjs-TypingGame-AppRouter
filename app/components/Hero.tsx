@@ -3,12 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { fetchRandomPokemon, Pokemon } from '@/lib/pokemon';
+import { useI18n } from '@/lib/i18n';
+import LangSwitch from './LangSwitch';
 import styles from './Hero.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
 	const root = useRef<HTMLElement>(null);
+	const { t } = useI18n();
 	const [cover, setCover] = useState<Pokemon | null>(null);
 
 	useEffect(() => {
@@ -46,7 +49,10 @@ export default function Hero() {
 		<section ref={root} className={styles.hero}>
 			<div className={styles.masthead}>
 				<span>TYPE—ZINE</span>
-				<span>ISSUE {cover ? String(cover.id).padStart(3, '0') : '---'}</span>
+				<div className={styles.mastheadRight}>
+					<LangSwitch />
+					<span>ISSUE {cover ? String(cover.id).padStart(3, '0') : '---'}</span>
+				</div>
 			</div>
 			<h1 className={styles.words} data-words>
 				<span className={styles.mask}><span data-line>TYPE</span></span>
@@ -63,7 +69,7 @@ export default function Hero() {
 				</div>
 			</div>
 			<div className={styles.lead} data-lead>
-				<p>モンスターの名前を、60秒でいくつ打てる？</p>
+				<p>{t.lead}</p>
 				<a href="#play" className={styles.cta}>PLAY ↓</a>
 			</div>
 		</section>

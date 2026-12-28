@@ -2,14 +2,17 @@
 import { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { fetchRandomPokemon, pickColor, Pokemon, FALLBACK_COLOR } from '@/lib/pokemon';
+import { MessageKey, useI18n } from '@/lib/i18n';
+import LangSwitch from './LangSwitch';
 import styles from './Game.module.css';
 
 const GAME_SECONDS = 60;
 
 export default function Game() {
+	const { t } = useI18n();
 	const [typedWord, setTypedWord] = useState<string>("");
 	const [score, setScore] = useState<number>(0);
-	const [message, setMessage] = useState<string>("Start Game を押して始めよう");
+	const [message, setMessage] = useState<MessageKey>('ready');
 	const [timeLeft, setTimeLeft] = useState<number>(GAME_SECONDS);
 	const [isGameActive, setIsGameActive] = useState<boolean>(false);
 	const [pokemon, setPokemon] = useState<Pokemon>({ id: 0, word: "", image: "" });
@@ -28,7 +31,7 @@ export default function Game() {
 			setPokemon(next);
 			pickColor(next.image).then(setColor);
 		} catch (error) {
-			setMessage("読み込みに失敗しました。もう一度お試しください。");
+			setMessage('error');
 			throw error;
 		}
 	};
@@ -37,7 +40,7 @@ export default function Game() {
 		setScore(0);
 		setCaught([]);
 		setTypedWord("");
-		setMessage("");
+		setMessage('loading');
 		try {
 			await fetchWord();
 			setIsGameActive(true);
@@ -52,13 +55,13 @@ export default function Game() {
 		setScore(0);
 		setCaught([]);
 		setTypedWord("");
-		setMessage("リセットしました。Start Game でもう一度。");
+		setMessage('reset');
 		setPokemon({ id: 0, word: "", image: "" });
 	};
 
 	useEffect(() => {
 		if (isGameActive && inputRef.current) {
-			setMessage("この名前を打て");
+			setMessage('type');
 			inputRef.current.focus();
 		}
 	}, [isGameActive]);
@@ -69,7 +72,7 @@ export default function Game() {
 			setTimeLeft(timeLeft - 1);
 			if (timeLeft <= 1) {
 				setIsGameActive(false);
-				setMessage("Time up!");
+				setMessage('timeUp');
 			}
 		}, 1000);
 		return () => clearTimeout(timerId);
@@ -98,14 +101,15 @@ export default function Game() {
 	while (match < typedWord.length && typedWord[match] === pokemon.word[match]) match++;
 	const hasMiss = typedWord.length > match;
 	const isOver = timeLeft === 0;
+	const [caughtBefore, caughtCount, caughtAfter] = t.caughtNow(caught.length);
 	const best = caught.slice(-12);
 
 	return (
 		<section id="play" className={styles.game} style={{ ['--accent' as string]: color }}>
 			<div className={styles.column}>
-				<div className={styles.masthead}><span>TYPE—ZINE</span><span>60 SEC</span></div>
+				<div className={styles.masthead}><span>TYPE—ZINE</span><div className={styles.mastheadRight}><LangSwitch /><span>60 SEC</span></div></div>
 
-				<p className={styles.message}>{message}</p>
+				<p className={styles.message}>{t.messages[message]}</p>
 
 				<p className={styles.word} ref={wordRef} aria-label={pokemon.word}>
 					{isGameActive && pokemon.word.split('').map((ch, i) => (
@@ -125,7 +129,7 @@ export default function Game() {
 						autoComplete="off"
 						autoCapitalize="off"
 						spellCheck={false}
-						aria-label="モンスターの名前を入力"
+						aria-label={t.inputLabel}
 						onChange={(e) => handleType(e.target.value)}
 					/>
 				)}
@@ -141,7 +145,7 @@ export default function Game() {
 					<button onClick={resetGame} className={styles.resetBtn} disabled={timeLeft === GAME_SECONDS && !isGameActive}>Reset Game</button>
 				</div>
 
-				<p className={styles.caughtLabel}>今回つかまえた <b>{caught.length}</b> 体</p>
+				<p className={styles.caughtLabel}>{caughtBefore}<b>{caughtCount}</b>{caughtAfter}</p>
 				<ul className={styles.caught}>
 					{best.map((p, i) => (
 						// eslint-disable-next-line @next/next/no-img-element
@@ -162,7 +166,7 @@ export default function Game() {
 			</div>
 
 			{isOver && (
-				<div className={styles.result} role="dialog" aria-label="結果">
+				<div className={styles.result} role="dialog" aria-label={t.result}>
 					<div className={styles.cover}>
 						<p className={styles.coverTitle}>RESULT</p>
 						<p className={styles.coverSub}>ISSUE {String(caught.length).padStart(2, '0')} ・ YOUR RUN</p>
@@ -174,9 +178,9 @@ export default function Game() {
 						</ul>
 						<div className={styles.coverFoot}>
 							<span className={styles.coverScore}>{score}</span>
-							<span>つかまえた {caught.length} 体</span>
+							<span>{t.caughtTotal(caught.length)}</span>
 						</div>
-						<button className={styles.startBtn} onClick={resetGame}>もう一度</button>
+						<button className={styles.startBtn} onClick={resetGame}>{t.again}</button>
 					</div>
 				</div>
 			)}
